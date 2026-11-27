@@ -2,7 +2,12 @@
 
 SE PIDE
     1) Ejecute el programa y anote el mensaje (o lo que sale mal).
-    2) Clasifique el error, explique la causa con sus palabras y corríjalo.
+    R/ ValueError: the Truth value f a Series is ambiguous. Use a.empty, a.item(), a.any
+    () or a.all() apuntando a filtro = notas["promedio"] > 70 & notas ["asistencia] > 80
+    2) Clasifique el errror y explique la causa con sus palabras y corríjalo.
+    R/ el error estaba que la "&" no puede evaluar una condicion sin el parentesis () que este en caso 
+    era notas y por esa daba ese error y el resultado final dio correctamente
+    Cantidad: 2 
     3) Compruebe que la salida coincide con la ESPERADA y anótelo en la bitácora.
     Ejecute desde la carpeta material_investigacion:  python A_errores/e08_pandas.py
 
@@ -17,5 +22,5 @@ notas = pd.DataFrame({
     "asistencia": [90, 70, 95, 85],
 })
 # Estudiantes con promedio mayor a 70 Y asistencia mayor a 80
-filtro = notas["promedio"] > 70 & notas["asistencia"] > 80
+filtro = (notas["promedio"] > 70) & (notas["asistencia"] > 80)
 print("Cantidad:", len(notas[filtro]))

@@ -1,3 +1,4 @@
+
 """Investigación, Parte B — Reto
 
 SE PIDE
@@ -8,15 +9,19 @@ SE PIDE
 
 Ejecute desde la carpeta material_investigacion:  python reto.py
 """
+from pathlib import Path
+
 import pandas as pd
 
 
 def resumen_grupo_b(df):
     """Devuelve (cantidad, promedio) del grupo B."""
-    # su código aquí
-    return (0, 0.0)
+    grupo_b = df[df["grupo"] == "B"]
+    cantidad = (grupo_b["examen"] >= 70).sum()
+    promedio = round(grupo_b["examen"].mean(), 2)
+    return (cantidad, promedio)
 
 
 if __name__ == "__main__":
-    notas = pd.read_csv("notas.csv")
+    notas = pd.read_csv(Path(__file__).with_name("notas.csv"))
     print("Resultado:", resumen_grupo_b(notas))

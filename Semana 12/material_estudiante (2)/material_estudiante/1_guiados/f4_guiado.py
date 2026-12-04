@@ -20,8 +20,8 @@ from pathlib import Path
 
 import pandas as pd
 
-RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
-datos = pd.read_csv(RUTA)
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
 
 noventas = datos[(datos["Año"] >= 1990) & (datos["Año"] <= 1999)]
 extremos = datos[(datos["Nacimientos"] > 80000) | (datos["Defunciones"] > 25000)]

@@ -29,7 +29,11 @@ setentas = datos[datos["Año"].between(1970, 1979)]
 
 print(noventas)
 print(extremos)
-print(setentas)
+
+
+
+
+
 
 
 

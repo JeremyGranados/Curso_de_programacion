@@ -16,3 +16,32 @@ Compruebe: python verificar.py g5
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+
+import pandas as pd
+import numpy as np
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+datos ['Saldo'] = datos['Nacimientos'] - datos['Defunciones']
+condiciones = [
+  datos['Saldo'] > 0,
+  datos['Saldo'] < 0,
+  datos['Saldo'] == 0
+]
+
+etiquetas = [
+  "Crecimiento positivo",
+  "Decrecimiento",
+  "Crecimiento cero"
+]
+
+datos["Indicador"] = np.select(condiciones, etiquetas, default= "Sin Datos")
+#Año con mas crecimiento poblacional y año con menos crecimiento 
+filtro = datos['Saldo'].idxmax()
+anio_max = datos.loc[filtro]
+print (anio_max)
+
+print (datos.head())
+print (datos.tail())

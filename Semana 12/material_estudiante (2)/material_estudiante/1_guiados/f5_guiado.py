@@ -38,10 +38,45 @@ etiquetas = [
 ]
 
 datos["Indicador"] = np.select(condiciones, etiquetas, default= "Sin Datos")
+print (datos.head())
+print (datos.tail())
+
 #Año con mas crecimiento poblacional y año con menos crecimiento 
 filtro = datos['Saldo'].idxmax()
 anio_max = datos.loc[filtro]
-print (anio_max)
 
-print (datos.head())
-print (datos.tail())
+print(f"Saldo más alto: {anio_max ['Año']} con {anio_max['Saldo']} nacimientos más que defunciones ")
+
+
+#Año poblacional más bajo 
+filtro_min = datos['Saldo'].idxmin()
+anio_min = datos.loc[filtro_min]
+print(f" Saldo más bajo fue : {anio_min ['Año']} con {anio_min['Saldo']} nacimientos más que defunciones ")
+
+#Calculo de variación porcentual contra el año anterior (cambio interanual)
+datos ["Cambio_Anual"] = datos["Saldo"].diff()
+
+condiciones = [
+  datos['Cambio_Anual'] > 0,
+  datos['Cambio_Anual'] < 0,
+  datos['Cambio_Anual'] == 0
+]
+
+etiquetas = [
+  "Crecimiento positivo",
+  "Decrecimiento",
+  "Crecimiento cero"
+]
+
+datos["Indicador"] = np.select(condiciones, etiquetas, default= "Sin Datos")
+
+print(datos.head(20))
+
+ordenados = datos.sort_values(by= "Saldo", ascending=True)
+print("\nLos 20 años con menor saldo poblacional son: ")
+print(ordenados[["Año", "Saldo"]].head(10))
+
+
+ordenados = datos.sort_values(by= "Saldo", ascending= False)
+print("\nLos 20 años con mayor saldo poblacional son: ")
+print(ordenados[["Año", "Saldo"]].head(10))

@@ -19,3 +19,32 @@ Compruebe: python verificar.py r5
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+
+import pandas as pd
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+datos["Razon"] = datos["Nacimientos"] / datos["Defunciones"]
+print("\nColumnas de la razon son:")
+print(datos.head(20))
+
+pocos = datos.loc[datos["Razon"] < 2, ["Año", "Razon"]]
+print("\nFilas con razon menor a 2")
+print(pocos.head(10))
+
+top5 = (
+    datos.nlargest(5, "Nacimientos")[["Año", "Nacimientos"]]
+)
+print("\nLos Top son 5:")
+print(top5)
+
+
+anio_menor_saldo = datos.loc[
+    (datos["Nacimientos"] - datos["Defunciones"]).idxmin(), "Año"
+]
+print("\nEl año donde fue más pequeño")
+print(anio_menor_saldo)
+
+
